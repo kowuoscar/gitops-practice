@@ -1,14 +1,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: root
+  name: guestbook
   namespace: argocd
 spec:
   project: default
   source:
-    repoUrl: https://github.com/kowuoscar/gitops-practice.git
+    repoURL: https://github.com/kowuoscar/gitops-practice.git
     targetRevision: main
-    path: apps/*/application.yaml
+    path: apps/guestbook/manifests
   destination:
     server: https://kubernetes.default.svc
-    namespace: default
+    namespace: guestbook
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
